@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Important Question ❤️</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+button{
+    font-size:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.2s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Will you be mine? ❤️</h1>
+
+<button id="yes">Yes 😍</button>
+<button id="no">No 😢</button>
+
+<p id="message"></p>
+</div>
+
+<script>
+
+let yesBtn = document.getElementById("yes")
+let noBtn = document.getElementById("no")
+let message = document.getElementById("message")
+
+let size = 20
+
+let messages = [
+"Are you sure? 🥺",
+"Think again 😭",
+"I'll bring snacks 🍫",
+"What if I say please? 🥹",
+"You're breaking my heart 💔",
+"Okay but the Yes button looks nice 👀",
+"Last chance 😭"
+]
+
+noBtn.addEventListener("click",function(){
+
+size += 10
+yesBtn.style.fontSize = size + "px"
+
+let random = messages[Math.floor(Math.random()*messages.length)]
+message.innerText = random
+
+noBtn.style.transform = "scale(0.8)"
+})
+
+yesBtn.addEventListener("click",function(){
+
+document.body.innerHTML =
+"<h1 style='font-size:50px;color:white;'>YAY!!! ❤️</h1><h2 style='color:white;'>You made me the happiest person!</h2>"
+
+for(let i=0;i<50;i++){
+let heart = document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(20+Math.random()*30)+"px"
+document.body.appendChild(heart)
+}
+
+})
+
+</script>
+
+</body>
+</html>
